@@ -32,9 +32,10 @@ The reported stock of 70 is a partner snapshot; the 16-unit variance alone does 
 <img width="1920" height="816" alt="Data Source" src="https://github.com/user-attachments/assets/54595167-005a-4d30-9e35-729734fc8507" />
 
 
-1. **Schedule and ingest**. The Fabric pipeline has an active daily schedule set for 08:00 (Central European time). Its Copy data activity retrieves a public synthetic JSON file over HTTP as a stand-in for an internal ERP API feed and saves it to the `LH_Reconciliation` Lakehouse. On successful completion, the pipeline triggers a notebook for processing. A manual pipeline run succeeded.
-   <img width="604" height="390" alt="image" src="https://github.com/user-attachments/assets/e5038b31-882a-410a-8bbe-d469f3e6c6da" />
-   <img width="990" height="402" alt="image" src="https://github.com/user-attachments/assets/3c651d7e-76d9-44ef-8164-f1c0c9c29354" />
+1. **Schedule and ingest**. The Fabric **pipeline** has an active daily schedule set for 08:00 (Central European time). Its `Load_ERP_data` copy data activity retrieves a public synthetic JSON file over HTTP as a stand-in for an internal ERP API feed and saves it to the `LH_Reconciliation` Lakehouse. When the copy succeeds, the pipeline runs the `Transform_and_Reconcile_Inventory` notebook activity. A manual pipeline run succeeded.
+  <img width="490" height="288" alt="schedule " src="https://github.com/user-attachments/assets/64d86df0-02fb-4e3f-b22c-b1e768930d33" />
+  <img width="853" height="405" alt="pipeline" src="https://github.com/user-attachments/assets/b0a4a8f2-0510-455d-ba8f-e813bd370711" />
+
 
 2. **Stage and transform.** The pipeline copies the JSON into `LH_Reconciliation/Files`. PySpark reads and flattens the nested JSON into `bronze_st`, `bronze_inventory_movements` and `bronze_partner_inventory`. The current notebook also validates accepted sales and deduplicates records into `silver_st_validated` using PySpark.
  <img width="853" height="749" alt="image" src="https://github.com/user-attachments/assets/88a5a29e-6d8d-4073-8338-ceebdc4c7c63" />
