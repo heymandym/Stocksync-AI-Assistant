@@ -1,6 +1,6 @@
 # StockSync AI Assistant
 ### From Inventory Data to Manager Ready Alert
-**Analytics Engineer / Data Engineer**
+**Analytics Engineer / Data Analyst/ Business Analyst**
 
 I built this project to recreate a real-world business scenario which I encountered at work, using entirely fictional data. I built an end-to-end inventory reconciliation process in **Microsoft Fabric**: ingesting synthetic ERP data, transforming it through Bronze, Silver and Gold layers, and identifying discrepancies that need attention. By combining Fabric analytics with AI-assisted manager communication, the project shows how I turn validated data into actionable insights and support timely operational follow-up. The proposed workflow includes analyst approval and automated email delivery to managers.
 
