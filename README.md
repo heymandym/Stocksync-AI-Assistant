@@ -55,7 +55,7 @@ The reported stock of 70 is a partner snapshot; the 16-unit variance alone does 
 
 Rules: Do not invent facts or claim the cause is confirmed. Return only the message body.
 
-The example below was drafted separately with ChatGPT from verified reconciliation facts. The Fabric AI call did not produce this message, and no email was sent.
+The example below was drafted with external AI from verified reconciliation facts. The Fabric AI call did not produce this message, and no email was sent.
 
 > Dear Tom Cruise,  
 > As of November 22, 2026, partner P001's reconciliation rate for PROD-A is 81.4%, below the 90% target. The theoretical stock is 86 units and the partner reported 70 units, a variance of 16 units. Please verify the sales records, inventory report, and submission dates to identify the cause of the variance. If needed, contact the partner accordingly.  
@@ -72,19 +72,6 @@ Accuracy             = 1 − abs(variance) / theoretical quantity
 ```
 
 If theoretical quantity is zero or negative, the checker marks the row for review. `reporting_date` is the **actual sale date**; `submitting_date` is when the sale was submitted. For this demo's system as-of snapshot, an accepted sale reduces stock on its submitting date. A rejected sale has no effect, and duplicate ST-004 is excluded by partner, product, serial number, PO and sale date. Historical daily results appear in the fixture; a durable SCD2/history implementation remains future work.
-
-## Reproduce the numbers
-
-Clone this repository and run with Python 3; no packages, credentials or Fabric account are needed for the local check:
-
-```bash
-git clone https://github.com/heymandym/Stocksync-AI-Assistant-2.git
-cd Stocksync-AI-Assistant-2
-python scripts/reconcile_demo.py
-python scripts/reconcile_demo.py data/mock/StockSync_mock_api_v1.json
-```
-
-The default v2 fixture prints three dated rows and asserts quantities against `expected_demo_results`. The v1 fixture contains the first two dates. To demonstrate Fabric, create a Lakehouse, attach it as the notebook default, configure the HTTP Copy data source for [v2 JSON](data/mock/StockSync_mock_api_v2.json), set the Binary destination in Lakehouse Files, and connect the notebook on Copy data success. The notebook shown in the Fabric demo is **not yet exported into this repository**. The local script is the reproducible calculation reference. For future development, I plan to use Spark SQL as the primary tool for relational cleaning and reconciliation rules, while retaining PySpark for parsing the nested JSON and other processing where it fits better. This SQL refactor has not yet been implemented or validated in Fabric.
 
 ## AI-assisted manager message
 
